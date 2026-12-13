@@ -1,0 +1,16 @@
+# Generated static site output
+/dist/
+
+# Local lead-demo data (may contain personal information)
+/data/leads.sqlite3
+/data/leads.sqlite3-*
+
+# Python bytecode and test cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local environment configuration / secrets
+.env
+.env.*
+!.env.example

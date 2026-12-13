@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block body_class %}page-inner page-{{ kind }}{% endblock %}
+{% block content %}
+<article class="editorial-entry" data-kind="{{ kind }}">
+  <header class="entry-hero shell">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">Delco Outdoor</a><span aria-hidden="true">/</span>
+      {% if kind == 'service' %}<a href="/services/">Garden guide</a>{% elif kind == 'location' or kind == 'combination' %}<a href="/service-areas/">Local notes</a>{% else %}<a href="/about/">The journal</a>{% endif %}
+    </nav>
+    <div class="entry-hero-grid">
+      <div>
+        <p class="eyebrow">{% if kind == 'service' %}The garden guide{% elif kind == 'location' %}Local notes{% if entry.state %} · {{ entry.state }}{% endif %}{% elif kind == 'combination' %}A local project guide{% else %}From the journal{% endif %}</p>
+        <h1 class="display">{% if kind == 'location' %}Landscaping &amp; Outdoor Living in {{ entry.name }}, {{ entry.state }}{% else %}{{ entry.name }}{% endif %}</h1>
+      </div>
+      <div class="entry-deck"><p>{{ entry.intro|default(entry.summary, true) }}</p><span>Read · Observe · Consider</span></div>
+    </div>
+    {% if entry.parent_links %}
+    <nav class="entry-parent-links" aria-label="Related parent guides">{% for link in entry.parent_links %}<a href="{{ link.url }}">{{ link.label }} <span aria-hidden="true">↗</span></a>{% endfor %}</nav>
+    {% endif %}
+  </header>
+
+  <div class="entry-body shell">
+    <aside class="entry-aside">
+      <p class="eyebrow">In this note</p>
+      <p>{{ entry.summary }}</p>
+      <a class="text-link" href="/request-estimate/">Make a project plan <span aria-hidden="true">↗</span></a>
+    </aside>
+    <div class="entry-sections">
+      {% for section in entry.sections %}
+      <section class="prose-section" aria-labelledby="section-{{ loop.index }}">
+        <span class="entry-number" aria-hidden="true">{{ '%02d'|format(loop.index) }}</span>
+        <div><h2 id="section-{{ loop.index }}">{{ section.title }}</h2><p>{{ section.body }}</p></div>
+      </section>
+      {% endfor %}
+    </div>
+  </div>
+
+  {% if entry.faqs %}
+  <section class="entry-faqs shell" aria-labelledby="faqs-title">
+    <div><p class="eyebrow">A few good questions</p><h2 id="faqs-title">Before you<br><em>begin.</em></h2></div>
+    <div class="faq-list">
+      {% for item in entry.faqs %}
+      <details><summary><span>{{ item.q }}</span><span class="faq-plus" aria-hidden="true"></span></summary><div class="faq-answer"><p>{{ item.a }}</p></div></details>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
+  <div class="entry-end shell">
+    {% set related_services = services|selectattr('slug', 'in', entry.related|default([]))|list %}
+    {% if related_services %}
+    <section class="related-guides" aria-labelledby="related-title">
+      <p class="eyebrow">Continue reading</p><h2 id="related-title">Related garden notes</h2>
+      <div class="related-links">{% for item in related_services %}<a href="/services/{{ item.slug }}/"><span><small>{{ item.category }}</small>{{ item.name }}</span><span aria-hidden="true">↗</span></a>{% endfor %}</div>
+    </section>
+    {% endif %}
+    {% if entry.sources %}
+    <aside class="entry-sources" aria-labelledby="sources-title">
+      <p class="eyebrow" id="sources-title">Sources & further reading</p>
+      <ul>{% for source in entry.sources %}<li><a href="{{ source.url }}" target="_blank" rel="noopener noreferrer">{{ source.name }} <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></li>{% endfor %}</ul>
+      <p>External references are provided for independent research.</p>
+    </aside>
+    {% endif %}
+  </div>
+</article>
+{% endblock %}

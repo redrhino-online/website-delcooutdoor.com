@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block body_class %}page-directory page-{{ directory_kind }}{% endblock %}
+{% block content %}
+<header class="directory-hero shell">
+  <p class="eyebrow">{% if directory_kind == 'services' %}The Delco field guide{% else %}Notes from the neighborhood{% endif %}</p>
+  <div class="directory-title-grid">
+    <h1 class="display">{% if directory_kind == 'services' %}The art of<br><em>outside.</em>{% else %}A sense<br><em>of place.</em>{% endif %}</h1>
+    <div class="directory-deck">
+      <p>{% if directory_kind == 'services' %}Planting, gathering, restoring, tending. An A-to-Z collection of ideas for making the landscape around your home feel more like you.{% else %}From leafy streets to borough gardens, discover the practical details and regional character that shape outdoor spaces in Delaware County and nearby communities.{% endif %}</p>
+      <p class="directory-count">{{ services|length if directory_kind == 'services' else locations|length }} {% if directory_kind == 'services' %}ways to consider your landscape{% else %}local notes, in and around Delco{% endif %}</p>
+    </div>
+  </div>
+</header>
+
+<div class="directory-layout shell">
+  <aside class="directory-aside">
+    <p class="eyebrow">{% if directory_kind == 'services' %}Browse the collection{% else %}Local notes, near and far{% endif %}</p>
+    <p>{% if directory_kind == 'services' %}A starting point for your research—not a list of services currently offered by Delco Outdoor.{% else %}Local guides for orientation. Site conditions and municipal requirements vary by property.{% endif %}</p>
+    <a class="text-link" href="/request-estimate/">Plan your project <span aria-hidden="true">↗</span></a>
+  </aside>
+  <section class="directory-list" aria-label="{% if directory_kind == 'services' %}All service guides{% else %}All service area guides{% endif %}">
+    {% if directory_kind == 'services' %}
+      {% for item in services %}
+      <a class="directory-entry" href="/services/{{ item.slug }}/">
+        <span class="entry-number">{{ '%02d'|format(loop.index) }}</span>
+        <span class="directory-entry-main"><span class="entry-category">{{ item.category }}</span><h2>{{ item.name }}</h2><p>{{ item.summary }}</p></span>
+        <span class="row-arrow" aria-hidden="true">↗</span>
+      </a>
+      {% endfor %}
+    {% else %}
+      {% for item in locations %}
+      <a class="directory-entry location-entry" href="/service-areas/{{ item.slug }}/">
+        <span class="entry-number">{{ '%02d'|format(loop.index) }}</span>
+        <span class="directory-entry-main"><span class="entry-category">{{ item.state }} / Local notes</span><h2>{{ item.name }}</h2><p>{{ item.summary }}</p></span>
+        <span class="row-arrow" aria-hidden="true">↗</span>
+      </a>
+      {% endfor %}
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

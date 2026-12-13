@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ page_title|default('Delco Outdoor', true) }}{% if 'Delco Outdoor' not in page_title|default('') %} · Delco Outdoor{% endif %}{% endblock %}</title>
+  <meta name="description" content="{{ description|default('An independent editorial guide to outdoor living in Delaware County, Pennsylvania.', true) }}">
+  <link rel="canonical" href="{{ canonical|default(site_url ~ path, true) }}">
+  {% if noindex %}<meta name="robots" content="noindex, nofollow">{% endif %}
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Delco Outdoor">
+  <meta property="og:title" content="{{ page_title|default('Delco Outdoor', true) }}">
+  <meta property="og:description" content="{{ description|default('An independent editorial guide to outdoor living in Delaware County, Pennsylvania.', true) }}">
+  <meta property="og:url" content="{{ canonical|default(site_url ~ path, true) }}">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1787728100140-bcebf9185910?auto=format&fit=crop&w=1200&q=85">
+  <meta name="theme-color" content="#203C2C">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/site.css">
+  <script src="/assets/site.js" defer></script>
+</head>
+<body class="{% block body_class %}{% endblock %}">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header" data-site-header>
+    <div class="header-note shell">
+      <span>An independent outdoor living journal</span>
+      <span>Delaware County, Pennsylvania</span>
+    </div>
+    <div class="header-main shell">
+      <a class="wordmark" href="/" aria-label="Delco Outdoor home">
+        <span class="wordmark-delco">delco</span><span class="wordmark-outdoor">OUTDOOR</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-navigation" data-menu-toggle>
+        <span class="menu-label">Menu</span>
+        <span class="menu-lines" aria-hidden="true"><span></span><span></span></span>
+      </button>
+      <div class="nav-wrap" id="site-navigation" data-navigation>
+        <nav class="primary-nav" aria-label="Primary navigation">
+          <a href="/"{% if path == '/' %} aria-current="page"{% endif %}>Home</a>
+          <a href="/services/"{% if path.startswith('/services') %} aria-current="page"{% endif %}>The garden guide</a>
+          <a href="/service-areas/"{% if path.startswith('/service-areas') %} aria-current="page"{% endif %}>Local notes</a>
+          <a href="/about/"{% if path.startswith('/about') %} aria-current="page"{% endif %}>Our point of view</a>
+        </nav>
+        <a class="header-cta" href="/request-estimate/"{% if path.startswith('/request-estimate') %} aria-current="page"{% endif %}>Plan a project <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-lead shell">
+      <p class="eyebrow light">From the inside, out</p>
+      <a class="footer-statement" href="/request-estimate/">A little more<br><em>outside.</em><span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="footer-grid shell">
+      <div class="footer-about">
+        <a class="wordmark wordmark-inverse" href="/" aria-label="Delco Outdoor home"><span class="wordmark-delco">delco</span><span class="wordmark-outdoor">OUTDOOR</span></a>
+        <p>Thoughtful reading for gardens, gatherings, and the space just beyond your door.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <p class="footer-heading">Explore</p>
+        <a href="/services/">Garden guide</a>
+        <a href="/service-areas/">Local notes</a>
+        <a href="/about/">About this journal</a>
+        <a href="/request-estimate/">Project planner</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/terms/">Terms</a>
+      </nav>
+      <div class="footer-preview">
+        <p class="footer-heading">An honest preview</p>
+        <p>Delco Outdoor is an editorial concept, not yet an operating landscaping business. Images are illustrative stock photography, not our projects.</p>
+      </div>
+    </div>
+    <div class="footer-bottom shell">
+      <span>© Delco Outdoor</span>
+      <span>Made for a life lived outdoors.</span>
+    </div>
+  </footer>
+</body>
+</html>

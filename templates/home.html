@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block body_class %}page-home{% endblock %}
+{% block content %}
+<section class="home-hero shell" aria-labelledby="home-title">
+  <div class="hero-copy">
+    <p class="eyebrow">Notes on outdoor living · Delco, PA</p>
+    <h1 class="display" id="home-title">Your outside,<br><em>considered.</em></h1>
+    <p class="hero-intro">A field guide to the spaces between your back door and the wider world. Thoughtful planting, honest materials, and room to stay a little longer.</p>
+    <a class="button" href="/request-estimate/">Request a project estimate <span aria-hidden="true">↗</span></a>
+    <p class="hero-index" aria-hidden="true">VOL. 01 <span>/</span> THE OUTDOOR ISSUE</p>
+  </div>
+  <figure class="hero-image figure-editorial">
+    <div class="image-wrap">
+      <img src="https://images.unsplash.com/photo-1787728100140-bcebf9185910?auto=format&fit=crop&w=1600&q=88" alt="A gravel path beneath a vine-covered trellis in a garden" width="1600" height="1900" fetchpriority="high">
+    </div>
+    <figcaption><span>In the garden</span><span>Illustrative stock photography — not our projects.</span></figcaption>
+  </figure>
+</section>
+
+<section class="manifesto">
+  <div class="shell manifesto-grid">
+    <p class="eyebrow">A different perspective</p>
+    <div>
+      <h2 class="display">The garden is not<br>an afterthought.<br><em>It’s another room.</em></h2>
+      <p>One with changing light, a living palette, and no ceiling at all. Delco Outdoor collects the ideas and practical details that help you see its potential.</p>
+    </div>
+  </div>
+</section>
+
+<section class="home-services shell" aria-labelledby="services-title">
+  <div class="section-intro">
+    <p class="eyebrow">01 / The garden guide</p>
+    <h2 id="services-title">Begin with<br><em>possibility.</em></h2>
+    <p>Explore the elements of an outdoor space, one thoughtful decision at a time.</p>
+    <a class="text-link" href="/services/">View all {{ services|length }} topics <span aria-hidden="true">↗</span></a>
+  </div>
+  <div class="service-index">
+    {% for item in services[:6] %}
+    <a class="service-row" href="/services/{{ item.slug }}/">
+      <span class="entry-number">{{ '%02d'|format(loop.index) }}</span>
+      <span class="service-row-main"><span class="entry-category">{{ item.category }}</span><strong>{{ item.name }}</strong><span class="entry-summary">{{ item.summary }}</span></span>
+      <span class="row-arrow" aria-hidden="true">↗</span>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="home-interlude shell">
+  <figure class="interlude-image figure-editorial">
+    <div class="image-wrap"><img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=1800&q=85" alt="A scoop of potting soil beside garden tools" width="1800" height="1000" loading="lazy"></div>
+    <figcaption><span>A moment for tending</span><span>Illustrative stock photography — not our projects.</span></figcaption>
+  </figure>
+  <blockquote class="editorial-quote">
+    <p>“Start with how you want to feel outside. The rest is a series of choices.”</p>
+    <footer>Our editorial point of view</footer>
+  </blockquote>
+</section>
+
+<section class="home-locations" aria-labelledby="locations-title">
+  <div class="shell">
+    <div class="locations-heading">
+      <div><p class="eyebrow">02 / Close to home</p><h2 class="display" id="locations-title">Rooted in<br><em>Delco.</em></h2></div>
+      <p>Every property has its own character. Explore local considerations for communities in and around Delaware County.</p>
+    </div>
+    <div class="location-index">
+      {% for item in locations[:6] %}
+      <a class="location-row" href="/service-areas/{{ item.slug }}/"><span>{{ item.name }}, {{ item.state }}</span><span aria-hidden="true">↗</span></a>
+      {% endfor %}
+    </div>
+    <a class="text-link" href="/service-areas/">Explore all {{ locations|length }} local notes <span aria-hidden="true">↗</span></a>
+  </div>
+</section>
+
+<section class="planning-invite shell">
+  <p class="eyebrow">Put your thoughts in order</p>
+  <div><h2 class="display">A good project starts<br>with a <em>good question.</em></h2><p>Use our project planner to clarify your priorities and create a local inquiry preview.</p></div>
+  <a class="button button-outline" href="/request-estimate/">Start planning <span aria-hidden="true">↗</span></a>
+</section>
+{% endblock %}
